@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Seis marcadores originales de ECOPIENSA AR para experiencias de realidad aumentada.">
+<title>ECOPIENSA AR · Marcadores / Image targets</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;align-items:center}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.2vw,28px);width:min(100%,1100px);padding:clamp(12px,2vw,28px);margin:auto}
+.target{appearance:none;background:#fff;border:0;display:grid;place-items:center;padding:0;cursor:zoom-in;min-width:0}
+.target img{display:block;width:100%;height:auto;max-height:42vh;object-fit:contain;border-radius:0}
+.target:focus-visible{outline:3px solid #08784a;outline-offset:5px}
+dialog{border:0;padding:0;margin:auto;background:#fff;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;overflow:hidden}
+dialog::backdrop{background:#fff}
+dialog[open]{display:grid;place-items:center}
+dialog img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;cursor:zoom-out}
+@media(max-width:640px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:14px}.target img{max-height:none}}
+@media print{body{display:block}.gallery{width:100%;margin:0;padding:0;gap:10mm;grid-template-columns:repeat(2,minmax(0,1fr))}.target img{max-height:85mm;break-inside:avoid}dialog{display:none!important}}
+</style>
+</head>
+<body>
+<main class="gallery" aria-label="Marcadores de realidad aumentada / Augmented reality image targets">
+<button type="button" class="target" aria-label="Ampliar / Enlarge Botellyta azul / Blue bottle"><img src="./asetss/imagenes/botellytaazul.jpg" alt="Botellyta azul / Blue bottle" decoding="async"></button>
+<button type="button" class="target" aria-label="Ampliar / Enlarge Ecoladrillo / Eco-brick"><img src="./asetss/imagenes/ecoladrillo.jpg" alt="Ecoladrillo / Eco-brick" decoding="async"></button>
+<button type="button" class="target" aria-label="Ampliar / Enlarge Lata plateada / Silver can"><img src="./asetss/imagenes/lataplateada.jpg" alt="Lata plateada / Silver can" decoding="async"></button>
+<button type="button" class="target" aria-label="Ampliar / Enlarge Papelito verde / Green paper"><img src="./asetss/imagenes/papelitoverde.jpg" alt="Papelito verde / Green paper" decoding="async"></button>
+<button type="button" class="target" aria-label="Ampliar / Enlarge Señor contenedor / Recycling bin"><img src="./asetss/imagenes/senorcontenedor.jpg" alt="Señor contenedor / Recycling bin" decoding="async"></button>
+<button type="button" class="target" aria-label="Ampliar / Enlarge Tapa roja / Red cap"><img src="./asetss/imagenes/taparoja.jpg" alt="Tapa roja / Red cap" decoding="async"></button>
+</main>
+<dialog id="viewer" aria-label="Marcador ampliado. Toca para volver / Enlarged image target. Tap to return">
+<img id="large" alt="">
+</dialog>
+<script>
+const viewer=document.getElementById('viewer');
+const large=document.getElementById('large');
+let last=null;
+document.querySelectorAll('.target').forEach(button=>button.addEventListener('click',()=>{
+  const img=button.querySelector('img');
+  last=button;large.src=img.currentSrc||img.src;large.alt=img.alt;
+  viewer.showModal();
+}));
+viewer.addEventListener('click',()=>viewer.close());
+viewer.addEventListener('close',()=>{large.removeAttribute('src');if(last)last.focus()});
+</script>
+</body>
+</html>
